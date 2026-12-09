@@ -1,0 +1,172 @@
+{
+ "n_sessions": 12,
+ "sessions_per_group": {
+  "normal": 6,
+  "mechanical": 4,
+  "overload": 2
+ },
+ "windows_per_group_after_glitch_filter": {
+  "normal": 425,
+  "mechanical": 287,
+  "overload": 144
+ },
+ "validation": "leave-one-session-out (each session left out in turn)",
+ "model_level": {
+  "accuracy": 0.7920560747663551,
+  "recall_by_group": {
+   "normal": 0.7929411764705883,
+   "mechanical": 0.7665505226480837,
+   "overload": 0.8402777777777778
+  },
+  "healthy_vs_faulty_accuracy": 0.8539719626168224,
+  "confusion_rows_true_cols_pred_order_normal_mechanical_overload": [
+   [
+    337,
+    83,
+    5
+   ],
+   [
+    37,
+    220,
+    30
+   ],
+   [
+    0,
+    23,
+    121
+   ]
+  ]
+ },
+ "status_level": {
+  "normal_shown_healthy": 0.8352941176470589,
+  "mechanical_shown_warning_or_fault": 0.9198606271777003,
+  "overload_shown_warning_or_fault": 0.9722222222222222,
+  "any_fault_shown_warning_or_fault": 0.9373549883990719,
+  "status_counts_by_true_group": {
+   "normal": {
+    "HEALTHY": 355,
+    "WARNING": 54,
+    "FAULT": 16
+   },
+   "mechanical": {
+    "HEALTHY": 23,
+    "WARNING": 66,
+    "FAULT": 198
+   },
+   "overload": {
+    "HEALTHY": 4,
+    "WARNING": 0,
+    "FAULT": 140
+   }
+  }
+ },
+ "per_session": [
+  {
+   "session": "looseness_20261116_131338.csv",
+   "label": "looseness",
+   "group": "mechanical",
+   "windows": 72,
+   "accuracy_when_left_out": 0.5138888888888888,
+   "status_ok_when_left_out": 0.8194444444444444
+  },
+  {
+   "session": "looseness_20261116_131751.csv",
+   "label": "looseness",
+   "group": "mechanical",
+   "windows": 72,
+   "accuracy_when_left_out": 0.9861111111111112,
+   "status_ok_when_left_out": 0.9722222222222222
+  },
+  {
+   "session": "normal_20261116_125302.csv",
+   "label": "normal",
+   "group": "normal",
+   "windows": 72,
+   "accuracy_when_left_out": 0.027777777777777776,
+   "status_ok_when_left_out": 0.027777777777777776
+  },
+  {
+   "session": "normal_20261116_125915.csv",
+   "label": "normal",
+   "group": "normal",
+   "windows": 70,
+   "accuracy_when_left_out": 1.0,
+   "status_ok_when_left_out": 1.0
+  },
+  {
+   "session": "normal_20261116_133653.csv",
+   "label": "normal",
+   "group": "normal",
+   "windows": 72,
+   "accuracy_when_left_out": 0.9305555555555556,
+   "status_ok_when_left_out": 1.0
+  },
+  {
+   "session": "normal_20261116_134030.csv",
+   "label": "normal",
+   "group": "normal",
+   "windows": 71,
+   "accuracy_when_left_out": 1.0,
+   "status_ok_when_left_out": 1.0
+  },
+  {
+   "session": "normal_20261116_151136.csv",
+   "label": "normal",
+   "group": "normal",
+   "windows": 70,
+   "accuracy_when_left_out": 0.9142857142857143,
+   "status_ok_when_left_out": 1.0
+  },
+  {
+   "session": "normal_20261116_151346.csv",
+   "label": "normal",
+   "group": "normal",
+   "windows": 70,
+   "accuracy_when_left_out": 0.9,
+   "status_ok_when_left_out": 1.0
+  },
+  {
+   "session": "overload_20261116_132717.csv",
+   "label": "overload",
+   "group": "overload",
+   "windows": 72,
+   "accuracy_when_left_out": 0.8055555555555556,
+   "status_ok_when_left_out": 0.9722222222222222
+  },
+  {
+   "session": "overload_20261116_133118.csv",
+   "label": "overload",
+   "group": "overload",
+   "windows": 72,
+   "accuracy_when_left_out": 0.875,
+   "status_ok_when_left_out": 0.9722222222222222
+  },
+  {
+   "session": "unbalance_20261116_124614.csv",
+   "label": "unbalance",
+   "group": "mechanical",
+   "windows": 72,
+   "accuracy_when_left_out": 0.6666666666666666,
+   "status_ok_when_left_out": 0.9722222222222222
+  },
+  {
+   "session": "unbalance_20261116_130612.csv",
+   "label": "unbalance",
+   "group": "mechanical",
+   "windows": 71,
+   "accuracy_when_left_out": 0.9014084507042254,
+   "status_ok_when_left_out": 0.9154929577464789
+  }
+ ],
+ "features": "log10 of the low (<9 Hz) and mid (9-40 Hz) vibration band RMS (g), 1.5 s windows",
+ "status_rule": "probabilities averaged over 3 windows; a new status is shown after 3 windows in a row; starts HEALTHY",
+ "model": "random forest, 300 trees, min_samples_leaf 3",
+ "glitch_filter": "windows with peak >= 1.95 g are dropped",
+ "limits": [
+  "faults staged by hand",
+  "2 sessions per fault type, 4 normal, one day, one motor",
+  "normal level changes between sessions (no baseline calibration yet)",
+  "unbalance and looseness are not separable: grouped as mechanical",
+  "current sensor not used (unreliable)"
+ ]
+}

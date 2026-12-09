@@ -1,0 +1,98 @@
+{
+ "n_recordings": 43,
+ "per_class": {
+  "p0": 10,
+  "p1": 10,
+  "p2": 10,
+  "pi": 13
+ },
+ "leave_one_out_accuracy": 0.8372093023255814,
+ "healthy_vs_faulty_accuracy": 1.0,
+ "confusion_matrix_rows_true_p0_p1_p2_pi": [
+  [
+   10,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   8,
+   0,
+   2
+  ],
+  [
+   0,
+   0,
+   8,
+   2
+  ],
+  [
+   0,
+   2,
+   1,
+   10
+  ]
+ ],
+ "baseline_voltage_only": 0.18604651162790697,
+ "baseline_length_only": 0.3953488372093023,
+ "baseline_healthy_vs_faulty": {
+  "length_only": 0.7441860465116279,
+  "voltage_only": 0.7674418604651163,
+  "majority_class": 0.7674418604651163
+ },
+ "train_recordings": 30,
+ "test_recordings": 13,
+ "heldout_accuracy": 0.7692307692307693,
+ "test_names": [
+  "p0_140",
+  "p1_178",
+  "p0_178",
+  "p2_139",
+  "pi_149",
+  "p2_112",
+  "pi_160",
+  "p2_155",
+  "p1_185",
+  "pi_167",
+  "pi_124",
+  "p1_169",
+  "p0_168"
+ ],
+ "status_level": {
+  "leave_one_out_status_by_true_class": {
+   "p0": {
+    "HEALTHY": 10,
+    "WARNING": 0,
+    "FAULT": 0
+   },
+   "p1": {
+    "HEALTHY": 0,
+    "WARNING": 6,
+    "FAULT": 4
+   },
+   "p2": {
+    "HEALTHY": 0,
+    "WARNING": 0,
+    "FAULT": 10
+   },
+   "pi": {
+    "HEALTHY": 0,
+    "WARNING": 0,
+    "FAULT": 13
+   }
+  },
+  "leave_one_out_healthy_vs_faulty_correct": 43,
+  "heldout_status_exact": 10,
+  "heldout_healthy_vs_faulty_correct": 13,
+  "expected_status": {
+   "p0": "HEALTHY",
+   "p1": "WARNING",
+   "p2": "FAULT",
+   "pi": "FAULT"
+  }
+ },
+ "features": "relative power in 7 frequency bands (log10), start-up segment",
+ "model": "standardised logistic regression",
+ "limit": "each class comes from a different physical motor"
+}
